@@ -83,3 +83,51 @@
   color: #000000;
   font-size: 1.1rem;
 }
+
+.oculto {
+  display: none;
+}
+
+.lista-reportes {
+  width: 100%;
+  max-width: 700px;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tarjeta-reporte {
+  background-color: #f4f5ff;
+  border: 1px solid #b1b4ff;
+  border-left: 6px solid #2b1eb1;
+  border-radius: 18px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.tarjeta-reporte h3 {
+  margin: 0 0 5px;
+  color: #2b1eb1;
+  font-size: 1.05rem;
+}
+
+.tarjeta-reporte p {
+  margin: 2px 0;
+  color: #333;
+  font-size: 0.92rem;
+}
+
+.badge-reporte {
+  background-color: #2b1eb1;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}

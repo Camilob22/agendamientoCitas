@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,15 +36,32 @@
       <section class="seccion-reportes">
         <h1 class="titulo-vista">REPORTES</h1>
 
-        <div class="tarjeta-blanca">
+       <div class="tarjeta-blanca">
           <div class="barra-filtros">
             <span class="icono-menu">☰</span>
             <input
               type="text"
-              placeholder="Escribe aquí para filtrar reportes..."
+              id="filtro-reportes"
+              placeholder="Escribe aquí para filtrar reportes (ej: laboratorio, fórmula)..."
             />
             <span class="icono-busqueda">🔍</span>
           </div>
+
+          <div id="lista-reportes" class="lista-reportes"></div>
+
+          <div id="reportes-vacio" class="contenido-vacio oculto">
+            <div class="circulo-busqueda">
+              <span class="signo-alerta">!</span>
+              <div class="lupa-mango"></div>
+            </div>
+            <p class="texto-informativo">
+              No se encontraron reportes con ese criterio.
+            </p>
+            <p class="texto-instruccion">
+              Prueba con otro término o limpia el buscador para ver todos.
+            </p>
+          </div>
+        </div>
 
           <div class="contenido-vacio">
             <div class="circulo-busqueda">
@@ -68,5 +85,6 @@
         gratuita #############
       </p>
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>

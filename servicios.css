@@ -29,9 +29,129 @@
 }
 
 /* Estilo para la opción seleccionada */
-.opcion-cita.activa p {
+.opcion-cita.activa span {
   font-weight: bold;
-  color: #000;
+  color: #2b1eb1;
+  border-bottom: 2px solid #2b1eb1;
+  padding-bottom: 3px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.vista-citas {
+  width: 100%;
+}
+
+/* Lista y tarjetas de citas */
+.lista-citas {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.tarjeta-cita {
+  background-color: #f4f5ff;
+  border: 1px solid #b1b4ff;
+  border-left: 6px solid #2b1eb1;
+  border-radius: 18px;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.info-cita h3 {
+  margin: 0 0 6px;
+  color: #2b1eb1;
+  font-size: 1.1rem;
+}
+
+.info-cita p {
+  margin: 3px 0;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.btn-cancelar {
+  background-color: #dc3545;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.btn-cancelar:hover {
+  background-color: #b02a37;
+}
+
+.estado-cancelada {
+  font-size: 13px;
+  font-weight: bold;
+  color: #b02a37;
+}
+
+/* Modal */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-contenido {
+  background-color: white;
+  padding: 30px;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  font-family: Arial, sans-serif;
+}
+
+.modal-contenido h2 {
+  margin-top: 0;
+  color: #2b1eb1;
+  text-align: center;
+}
+
+.modal-contenido select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background-color: #e8eaf6;
+  box-sizing: border-box;
+}
+
+.campo-doble {
+  display: flex;
+  gap: 12px;
+}
+
+.campo-doble .campo {
+  flex: 1;
+}
+
+.modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.modal-acciones .btn-ingresar {
+  margin-top: 0;
 }
 
 .icono-placeholder {

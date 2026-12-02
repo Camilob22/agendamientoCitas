@@ -34,30 +34,101 @@
     </header>
 
     <main class="contenedor-principal">
-      <section class="espacio-informativo">
-        <div class="cuadro-punteado">
-          <p>Espacio Informativo</p>
+     <section class="espacio-informativo">
+  <div class="carrusel" aria-label="Información del hospital">
+    <div class="carrusel-pista">
+      <div class="diapositiva activa">
+        <img src="img/banner1.jpg" alt="Campaña de vacunación y prevención" />
+        <div class="carrusel-texto">
+          <h3>Jornadas de Salud Preventiva</h3>
+          <p>Acércate a nuestros puntos de atención de lunes a sábado.</p>
         </div>
-      </section>
+      </div>
+
+      <div class="diapositiva">
+        <img src="img/banner2.jpg" alt="Atención médica especializada" />
+        <div class="carrusel-texto">
+          <h3>Especialistas a tu Alcance</h3>
+          <p>Agenda tu cita en línea de forma rápida y sin filas.</p>
+        </div>
+      </div>
+
+      <div class="diapositiva">
+        <img src="img/banner3.jpg" alt="Resultados de laboratorio en línea" />
+        <div class="carrusel-texto">
+          <h3>Consulta tus Reportes</h3>
+          <p>Revisa tus resultados e historial desde el módulo de Consultas.</p>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="carrusel-btn prev" aria-label="Anterior">&#10094;</button>
+    <button type="button" class="carrusel-btn next" aria-label="Siguiente">&#10095;</button>
+
+    <div class="carrusel-indicadores">
+      <span class="indicador activo" data-indice="0"></span>
+      <span class="indicador" data-indice="1"></span>
+      <span class="indicador" data-indice="2"></span>
+    </div>
+  </div>
+</section>
 
       <section class="seccion-login">
-        <h2>Iniciar Sesión</h2>
-        <div class="tarjeta-login">
-          <form>
-            <div class="campo">
-              <label for="usuario">Usuario</label>
-              <input type="text" id="usuario" name="usuario" />
-            </div>
+  <h2 id="titulo-auth">Iniciar Sesión</h2>
+  <div class="tarjeta-login">
+    <!-- Formulario de Inicio de Sesión -->
+    <form id="form-login">
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" name="usuario" required />
+      </div>
 
-            <div class="campo">
-              <label for="password">Contraseña</label>
-              <input type="password" id="password" name="password" />
-            </div>
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" required />
+      </div>
 
-            <button type="submit" class="btn-ingresar">Ingresar</button>
-          </form>
-        </div>
-      </section>
+      <button type="submit" class="btn-ingresar">Ingresar</button>
+
+      <p class="texto-cambio">
+        ¿No tienes cuenta?
+        <button type="button" id="ir-registro" class="btn-enlace">Regístrate aquí</button>
+      </p>
+    </form>
+
+    <!-- Formulario de Registro (oculto al inicio) -->
+    <form id="form-registro" class="oculto">
+      <div class="campo">
+        <label for="reg-nombre">Nombre completo</label>
+        <input type="text" id="reg-nombre" name="reg-nombre" required />
+      </div>
+
+      <div class="campo">
+        <label for="reg-documento">Número de documento</label>
+        <input type="text" id="reg-documento" name="reg-documento" required />
+      </div>
+
+      <div class="campo">
+        <label for="reg-correo">Correo electrónico</label>
+        <input type="email" id="reg-correo" name="reg-correo" required />
+      </div>
+
+      <div class="campo">
+        <label for="reg-password">Contraseña</label>
+        <input type="password" id="reg-password" name="reg-password" minlength="4" required />
+      </div>
+
+      <button type="submit" class="btn-ingresar">Registrarme</button>
+
+      <p class="texto-cambio">
+        ¿Ya tienes cuenta?
+        <button type="button" id="ir-login" class="btn-enlace">Inicia sesión</button>
+      </p>
+    </form>
+
+    <p id="mensaje-auth" class="mensaje-auth"></p>
+  </div>
+</section>
     </main>
 
     <footer>
@@ -66,5 +137,6 @@
         gratuita #############
       </p>
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>

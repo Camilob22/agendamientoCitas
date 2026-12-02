@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hospital</title>
+    <title>Hospital - Servicios de Salud</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="stylesConsulta.css" />
     <link rel="stylesheet" href="servicios.css" />
@@ -21,14 +21,15 @@
           </li>
           <li>
             <a href="consultas.html"
-              ><button type="button" class="btn-gris">Consultas</button></a
+              ><button type="button">Consultas</button></a
             >
           </li>
-
           <li>
             <a href="servicios.html"
-              ><button type="button">Servicios de Salud</button>
-            </a>
+              ><button type="button" class="btn-gris">
+                Servicios de Salud
+              </button></a
+            >
           </li>
         </ul>
       </nav>
@@ -40,34 +41,116 @@
 
         <div class="tarjeta-blanca">
           <div class="menu-iconos-citas">
-            <a href="#" class="opcion-cita">
+            <a href="#" class="opcion-cita" id="btn-nueva-cita">
               <div class="icono-placeholder">📅</div>
               <span>Nueva cita</span>
             </a>
 
-            <a href="#" class="opcion-cita activa">
+            <a href="#" class="opcion-cita activa" id="tab-agendadas">
               <div class="icono-placeholder">🗓️</div>
               <span>Citas agendadas</span>
             </a>
 
-            <a href="#" class="opcion-cita">
+            <a href="#" class="opcion-cita" id="tab-historial">
               <div class="icono-placeholder">🕒</div>
               <span>Historial</span>
             </a>
           </div>
 
-          <div class="contenido-vacio">
-            <div class="circulo-busqueda">
-              <span class="signo-alerta">!</span>
+          <!-- Vista: Citas Agendadas -->
+          <div id="vista-agendadas" class="vista-citas">
+            <div id="citas-vacio" class="contenido-vacio">
+              <div class="circulo-busqueda">
+                <span class="signo-alerta">!</span>
+              </div>
+              <p class="texto-informativo">No tienes citas programadas</p>
+              <p class="texto-instruccion">
+                Para agendar una cita seleccione "Nueva cita"
+              </p>
             </div>
-            <p class="texto-informativo">No tienes citas programadas</p>
-            <p class="texto-instruccion">
-              Para agendar una cita seleccione "Nueva cita"
-            </p>
+
+            <div id="lista-citas" class="lista-citas oculto"></div>
+          </div>
+
+          <!-- Vista: Historial -->
+          <div id="vista-historial" class="vista-citas oculto">
+            <div id="historial-vacio" class="contenido-vacio">
+              <div class="circulo-busqueda">
+                <span class="signo-alerta">!</span>
+              </div>
+              <p class="texto-informativo">
+                Aún no tienes citas en el historial
+              </p>
+              <p class="texto-instruccion">
+                Aquí aparecerán tus citas canceladas o finalizadas.
+              </p>
+            </div>
+
+            <div id="lista-historial" class="lista-citas oculto"></div>
           </div>
         </div>
       </section>
     </main>
+
+    <!-- Modal para Nueva Cita -->
+    <div id="modal-cita" class="modal-fondo oculto">
+      <div class="modal-contenido">
+        <h2>Agendar Nueva Cita</h2>
+        <form id="form-cita">
+          <div class="campo">
+            <label for="cita-especialidad">Especialidad</label>
+            <select id="cita-especialidad" required>
+              <option value="">Selecciona una especialidad</option>
+              <option value="Medicina General">Medicina General</option>
+              <option value="Odontología">Odontología</option>
+              <option value="Pediatría">Pediatría</option>
+              <option value="Cardiología">Cardiología</option>
+              <option value="Optometría">Optometría</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="cita-medico">Médico / Profesional</label>
+            <input
+              type="text"
+              id="cita-medico"
+              placeholder="Ej: Dra. Laura Gómez"
+              required
+            />
+          </div>
+
+          <div class="campo-doble">
+            <div class="campo">
+              <label for="cita-fecha">Fecha</label>
+              <input type="date" id="cita-fecha" required />
+            </div>
+            <div class="campo">
+              <label for="cita-hora">Hora</label>
+              <select id="cita-hora" required>
+                <option value="">Selecciona una hora</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="cita-motivo">Motivo de la consulta</label>
+            <input
+              type="text"
+              id="cita-motivo"
+              placeholder="Ej: Control general"
+              required
+            />
+          </div>
+
+          <div class="modal-acciones">
+            <button type="button" id="btn-cerrar-modal" class="btn-ingresar">
+              Cancelar
+            </button>
+            <button type="submit">Guardar cita</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <footer>
       <p>
@@ -75,5 +158,7 @@
         gratuita #############
       </p>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>
